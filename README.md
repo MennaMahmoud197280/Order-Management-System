@@ -1,34 +1,107 @@
 # ShopEase – Order Management System
 
-A console-based Order Management System developed using **Java** and **Object-Oriented Programming (OOP)** principles.
+A console-based Order Management System developed using **Java** for a home and office products store.
 
-The application allows users to manage products, create customer orders, process payments, and track order status through a simple menu-driven interface.
+The application helps store staff manage customer orders, calculate product prices, process simulated payments, and track order status from creation to delivery or cancellation.
+
+---
+
+## Project Overview
+
+ShopEase sells different types of products, including wireless mice, USB-C cables, notebooks, desk lamps, glass vases, and ceramic mug sets.
+
+This application provides a simple menu-driven solution for managing products, customer orders, payments, and order status.
+
+All data is stored in memory during program execution. No database, file storage, or external payment gateway is used.
 
 ## Features
 
-- **View Products:** Display all available products with their prices and pricing details.
-- **Create Orders:** Create a new order for a customer.
-- **Add Products:** Add products and quantities to an existing order.
-- **Remove Products:** Remove products from pending orders.
-- **View Order Details:** Display customer information, order items, quantities, totals, and payment details.
-- **Payment Processing:** Support multiple payment methods:
+- **Product Catalog:** View all available products, their prices, and pricing rules.
+- **Order Creation:** Create customer orders with automatically generated unique IDs.
+- **Product Management:** Add or remove products from pending orders.
+- **Automatic Price Calculation:** Calculate order totals based on each product's pricing rule.
+- **Payment Processing:** Support three simulated payment methods:
   - Cash on Delivery
   - Card Payment
   - Wallet Payment
-- **Order Management:** Ship, deliver, and cancel orders.
-- **View All Orders:** Display a summary of all created orders.
+- **Payment Validation:** Apply payment fees and check available limits or balances.
+- **Order Status Management:** Manage the order lifecycle:
+  - PENDING
+  - PAID
+  - SHIPPED
+  - DELIVERED
+  - CANCELLED
+- **Order Cancellation:** Cancel eligible orders and calculate the refundable amount.
+- **Order Details:** Display order items, quantities, totals, payment information, and status.
+- **Order Summary:** View all created orders.
 
 ## OOP Concepts Applied
 
-This project demonstrates several Object-Oriented Programming concepts:
+| Concept | Implementation |
+|---|---|
+| Encapsulation | Private fields, validation, and controlled access through getters and methods. |
+| Inheritance | RegularProduct, BulkProduct, and FragileProduct extend Product. |
+| Abstraction | Product is an abstract class defining common product behavior. |
+| Interfaces | PaymentMethod defines the contract for payment implementations. |
+| Runtime Polymorphism | Product and PaymentMethod references invoke overridden methods according to the actual object. |
+| Enums | OrderStatus stores status labels and controls allowed status transitions. |
+| Composition | Order contains multiple OrderItem objects. |
+| Exception Handling | IllegalArgumentException and IllegalStateException handle invalid input and operations. |
 
-- **Encapsulation:** Using private fields and public methods to control access to data.
-- **Inheritance:** Creating specialized product and payment classes.
-- **Abstraction:** Using abstract classes and interfaces to define common behaviors.
-- **Polymorphism:** Handling different product types and payment methods through common references.
-- **Enums:** Managing order statuses using `OrderStatus`.
-- **Collections:** Using Java collections to store and manage products and orders.
-- **Exception Handling:** Handling invalid inputs and business rule violations.
+## Product Types
+
+The system supports three product pricing strategies:
+
+| Product Type | Pricing Rule |
+|---|---|
+| Regular Product | Base Price × Quantity |
+| Bulk Product | Base Price × Quantity, with a discount when the quantity reaches the required threshold. |
+| Fragile Product | (Base Price + Packaging Fee) × Quantity |
+
+### Initial Product Catalog
+
+| ID | Product | Type | Base Price |
+|---|---|---|---:|
+| P1 | Wireless Mouse | Regular | 350.00 |
+| P2 | USB-C Cable | Bulk | 120.00 |
+| P3 | Glass Vase | Fragile | 480.00 |
+| P4 | Notebook A5 | Bulk | 45.00 |
+| P5 | Desk Lamp | Regular | 900.00 |
+| P6 | Ceramic Mug Set | Fragile | 260.00 |
+
+All prices are in Egyptian Pounds (EGP).
+
+## Payment Methods
+
+| Payment Method | Fee | Payment Condition |
+|---|---:|---|
+| Cash on Delivery | 25.00 EGP | Accepted when the amount is not more than 5000.00 EGP. |
+| Card | 2% of order total | Accepted when the amount does not exceed the available card limit. |
+| Wallet | 0.00 EGP | Accepted when the wallet balance covers the amount. |
+
+A declined payment does not change the order status or payment information.
+
+## Order Status Lifecycle
+
+```text
+PENDING
+   |
+   | Successful Payment
+   v
+  PAID
+   |
+   | Ship Order
+   v
+ SHIPPED
+   |
+   | Deliver Order
+   v
+DELIVERED
+```
+
+Orders can also be cancelled while they are PENDING or PAID.
+
+When a paid order is cancelled, the customer receives a refund equal to the order total. The payment fee is not refunded.
 
 ## Project Structure
 
@@ -49,17 +122,36 @@ ShopEase/
 ├── PaymentMethod.java
 ├── CashOnDelivery.java
 ├── CardPayment.java
-└── WalletPayment.java
+├── WalletPayment.java
+│
+├── README.md
+└── sample-run.txt
 ```
 
 ## Technologies Used
 
 - Java
-- Object-Oriented Programming (OOP)
 - Java Collections Framework
+- Object-Oriented Programming
 - Exception Handling
+- Standard Java Development Kit (JDK)
 
-## How to Run
+## Getting Started
+
+### Prerequisites
+
+- Java Development Kit (JDK) installed.
+- IntelliJ IDEA, VS Code, or any Java IDE.
+- Terminal or command prompt.
+
+Check your Java installation:
+
+```bash
+java -version
+javac -version
+```
+
+### Compile and Run
 
 1. Clone the repository:
 
@@ -67,18 +159,31 @@ ShopEase/
 git clone <repository-url>
 ```
 
-2. Open the project in IntelliJ IDEA or any Java IDE.
+2. Navigate to the project directory:
 
-3. Make sure all Java files are in the correct package or source directory.
+```bash
+cd ShopEase
+```
 
-4. Run `Main.java`.
+3. Compile all Java source files:
 
-5. Follow the menu options displayed in the console.
+```bash
+javac *.java
+```
 
-## Application Menu
+4. Run the application:
+
+```bash
+java Main
+```
+
+**Note:** These commands assume that all Java files are in the same directory and do not declare a package. If packages are used, compile and run from the appropriate source directory.
+
+## Console Menu
 
 ```text
 ===== ShopEase Order Manager =====
+
 1. View products
 2. Create new order
 3. Add product to order
@@ -92,10 +197,22 @@ git clone <repository-url>
 0. Exit
 ```
 
-## Project Goal
+The application continues running until the user selects `0`.
 
-The main goal of this project is to apply Java OOP concepts in a practical application by designing a structured order management system with product management, payment processing, and order lifecycle operations.
+## Validation and Error Handling
+
+The application validates user input and business operations, including:
+
+- Empty or invalid customer names.
+- Unknown product or order IDs.
+- Invalid quantities.
+- Invalid card and wallet information.
+- Payment declines.
+- Invalid order status transitions.
+- Attempts to modify orders after payment.
+
+Errors are handled using standard Java exceptions and displayed through the console menu.
 
 ---
 
-**Developed as a Java Object-Oriented Programming Assignment.**
+**Developed with Java.**
