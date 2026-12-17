@@ -1,0 +1,143 @@
+===== ShopEase Order Management System =====
+
+Choose an option: 2
+--- Create Order ---
+Customer name: Menna
+Order ORD-001 created for Menna. Status: PENDING
+
+Choose an option: 3
+--- Add Product to Order ---
+Order ID: ORD-001
+Product ID: P001
+Quantity: 2
+Added 2 x Laptop to ORD-001. Now: quantity 2, line total 20000.00
+
+Choose an option: 6
+--- Pay for Order ---
+Order ID: ORD-001
+Order Total: 20000.00
+Payment Methods:
+1. Cash on Delivery
+2. Card
+3. Wallet
+Choose payment method: 1
+Payment successful!
+Payment Method: Cash on Delivery
+Order Total: 20000.00
+Payment Fee: 25.00
+Amount Charged: 20025.00
+Status: PAID
+
+Choose an option: 2
+--- Create Order ---
+Customer name: Sara
+Order ORD-002 created for Sara. Status: PENDING
+
+Choose an option: 3
+--- Add Product to Order ---
+Order ID: ORD-002
+Product ID: P002
+Quantity: 1
+Added 1 x Smartphone to ORD-002. Now: quantity 1, line total 15000.00
+
+Choose an option: 6
+--- Pay for Order ---
+Order ID: ORD-002
+Order Total: 15000.00
+Payment Methods:
+1. Cash on Delivery
+2. Card
+3. Wallet
+Choose payment method: 2
+Card Holder Name: Sara Ahmed
+Card Number: 1234567890123456
+Available Limit: 20000
+Payment successful!
+Payment Method: Card
+Order Total: 15000.00
+Payment Fee: 300.00
+Amount Charged: 15300.00
+Status: PAID
+
+Choose an option: 2
+--- Create Order ---
+Customer name: Mona
+Order ORD-003 created for Mona. Status: PENDING
+
+Choose an option: 3
+--- Add Product to Order ---
+Order ID: ORD-003
+Product ID: P003
+Quantity: 1
+Added 1 x Headphones to ORD-003. Now: quantity 1, line total 2500.00
+
+Choose an option: 6
+--- Pay for Order ---
+Order ID: ORD-003
+Order Total: 2500.00
+Payment Methods:
+1. Cash on Delivery
+2. Card
+3. Wallet
+Choose payment method: 3
+Phone Number: 01012345678
+Wallet Balance: 5000
+Payment successful!
+Payment Method: Wallet
+Order Total: 2500.00
+Payment Fee: 0.00
+Amount Charged: 2500.00
+Status: PAID
+
+Choose an option: 2
+--- Create Order ---
+Customer name: Ahmed
+Order ORD-004 created for Ahmed. Status: PENDING
+
+Choose an option: 3
+--- Add Product to Order ---
+Order ID: ORD-004
+Product ID: P003
+Quantity: 1
+Added 1 x Headphones to ORD-004. Now: quantity 1, line total 2500.00
+
+Choose an option: 6
+--- Pay for Order ---
+Order ID: ORD-004
+Order Total: 2500.00
+Payment Methods:
+1. Cash on Delivery
+2. Card
+3. Wallet
+Choose payment method: 3
+Phone Number: 01012345678
+Wallet Balance: 100
+Payment declined by Wallet. Order ORD-004 is still PENDING.
+
+Choose an option: 9
+--- Cancel Order ---
+Order ID: ORD-002
+Order cancelled successfully.
+Refund: 15000.00
+Non-refundable fee: 300.00
+
+Choose an option: 3
+--- Add Product to Order ---
+Order ID: ORD-999
+Error: Order ORD-999 not found.
+
+Choose an option: 3
+--- Add Product to Order ---
+Order ID: ORD-001
+Product ID: P999
+Error: Product P999 not found.
+
+Choose an option: 3
+--- Add Product to Order ---
+Order ID: ORD-001
+Product ID: P001
+Quantity: 60
+Error: Sorry, quantity must be between 1 and 50
+
+Choose an option: 0
+Goodbye!
